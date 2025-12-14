@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+  </div>
+
+  <!-- Sound Toggle -->
+  <button class="sound-toggle" id="soundToggle" title="Toggle Sound">🔊</button>
+
+  <!-- Setup Screen -->
+  <div id="setupScreen" class="screen active">
+    <div class="container">
+      <h1 class="glitch" data-text="TIC-TAC-TOE">TIC-TAC-TOE</h1>
+      <p class="subtitle">Choose your battle mode</p>
+      
+      <div class="mode-selection">
+        <div class="mode-card" data-mode="ai">
+          <div class="mode-icon">🤖</div>
+          <h3>vs Computer</h3>
+          <p>Challenge the AI</p>
+        </div>
+        <div class="mode-card" data-mode="2player">
+          <div class="mode-icon">👥</div>
+          <h3>2 Players</h3>
+          <p>Play with a friend</p>
+        </div>
+      </div>
+
+      <div class="difficulty-section" id="difficultySection">
+        <h3>Select AI Difficulty</h3>
+        <div class="difficulty-btns">
+          <button class="difficulty-btn" data-level="easy">
+            <span>😊</span>
+            <span>Easy</span>
+          </button>
+          <button class="difficulty-btn" data-level="medium">
+            <span>😐</span>
+            <span>Medium</span>
+          </button>
+          <button class="difficulty-btn" data-level="hard">
+            <span>😈</span>
+            <span>Hard</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="startGame">
+        <span>Start Game</span>
+        <div class="btn-shine"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="gameScreen" class="screen">
+    <div class="container">
+      <div class="game-header">
+        <h2>Battle Arena</h2>
+        <div class="stats-bar">
+          <div class="stat-box">
+            <span class="stat-icon">⭕</span>
+            <span class="stat-value" id="circleWins">0</span>
+          </div>
+          <div class="stat-box draw">
+            <span class="stat-icon">🤝</span>
+            <span class="stat-value" id="draws">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon">❌</span>
+            <span class="stat-value" id="crossWins">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-info" id="gameInfo">
+        <span class="turn-indicator"></span>
+        <span class="turn-text">Circle's Turn</span>
+      </div>
+      
+      <div class="board-container">
+        <div class="board" id="board"></div>
+        <div class="board-glow"></div>
+      </div>
+      
+      <div id="thinking" class="thinking">
+        <span class="dots">
+          <span>.</span><span>.</span><span>.</span>
+        </span>
+        AI is thinking
+        <span class="dots">
+          <span>.</span><span>.</span><span>.</span>
+        </span>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn btn-secondary" id="resetGame">
+          <span>Reset</span>
+        </button>
+        <button class="btn btn-secondary" id="backToMenu">
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="resultScreen" class="screen">
+    <div class="container">
+      <div class="result-content">
+        <div class="confetti" id="confetti"></div>
+        <h1 class="result-title" id="resultText"></h1>
+        
+        <div class="final-stats">
+          <div class="final-stat">
+            <div class="final-icon">⭕</div>
+            <div class="final-count" id="circleWinsFinal">0</div>
+            <div class="final-label">Wins</div>
+          </div>
+          <div class="final-stat">
+            <div class="final-icon">🤝</div>
+            <div class="final-count" id="drawsFinal">0</div>
+            <div class="final-label">Draws</div>
+          </div>
+          <div class="final-stat">
+            <div class="final-icon">❌</div>
+            <div class="final-count" id="crossWinsFinal">0</div>
+            <div class="final-label">Wins</div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="playAgain">
+            <span>Play Again</span>
+            <div class="btn-shine"></div>
+          </button>
+          <button class="btn btn-secondary" id="changeMode">
+            <span>Change Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
